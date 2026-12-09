@@ -335,8 +335,8 @@
             <div class="portfolio-grid" id="tab-project">
                 <!-- Carbon Insight AI -->
                 <article class="project-card glass-card">
-                    <a href="https://carbon-insight-phi.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="carbon-insight" aria-label="查看 Carbon Insight：AI 碳排盤查系統">
-                        <img src="photo/碳排資料管理與去識別準備工具.png" alt="Carbon Insight：AI 碳排盤查系統縮圖" class="project-thumb-img" loading="lazy">
+                    <a href="https://carbon-insight-phi.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="carbon-insight" aria-label="查看 Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）">
+                        <img src="photo/碳排資料管理與去識別準備工具.png" alt="Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）縮圖" class="project-thumb-img" loading="lazy">
                         <div class="project-overlay">
                             <span class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                         </div>
@@ -345,13 +345,21 @@
                         <div class="project-meta">
                             <span class="project-tag">專案作品</span>
                         </div>
-                        <h3 class="project-title">Carbon Insight：AI 碳排盤查系統</h3>
+                        <h3 class="project-title">Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）</h3>
                         <p class="project-desc">
-                            從電費單、加油發票到可追溯的排放量：AI 讀單據、查法規，數字一律有出處、由人確認。
+                            上傳電費單、加油發票，AI 讀出用量並經人工確認，再換算成每個數字都能追溯來源的排放量。法規問答以 RAG 檢索環境部指引與 GHG Protocol，每個回答都附頁碼與原文，引用由系統逐字核對，文件沒寫的就回答查無依據。
                         </p>
                         <div class="project-tech">
                             <span>Python</span>
                             <span>API 串接</span>
+                            <span>Next.js</span>
+                            <span>FastAPI</span>
+                            <span>PostgreSQL</span>
+                            <span>pgvector</span>
+                            <span>RAG</span>
+                            <span>OpenAI</span>
+                            <span>Docker</span>
+                            <span>GitHub Actions</span>
                         </div>
                     </div>
                 </article>
