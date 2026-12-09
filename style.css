@@ -502,15 +502,20 @@ body.light-theme .badge {
 
 /* Avatar Card Styling */
 .avatar-card {
-    padding: 24px;
+    padding: 40px 32px;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 28px;
+    min-height: 450px;
+    text-align: center;
 }
 
 .avatar-wrapper {
-    width: 140px;
-    height: 140px;
+    width: 210px;
+    height: 210px;
+    flex: 0 0 210px;
     border-radius: 50%;
     overflow: hidden;
     border: 3px solid transparent;
@@ -532,12 +537,12 @@ body.light-theme .badge {
 
 .avatar-info h3 {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
-    margin-bottom: 4px;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
 }
 
 .avatar-info p {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--text-secondary);
 }
 
@@ -586,7 +591,7 @@ body.light-theme .badge {
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
-    max-width: 600px;
+    max-width: 900px;
     margin: 0 auto;
     gap: 30px;
 }
@@ -1111,7 +1116,7 @@ body.light-theme .social-links a:hover {
     }
 
     .skills-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .portfolio-grid {
@@ -1384,6 +1389,8 @@ body.menu-open {
     .avatar-card {
         flex-direction: column;
         text-align: center;
+        min-height: 0;
+        gap: 16px;
     }
 
     .avatar-wrapper {
