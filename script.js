@@ -186,8 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     portfolioTabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            portfolioTabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            portfolioTabBtns.forEach(b => {
+                const isSelected = b === btn;
+                b.classList.toggle('active', isSelected);
+                b.setAttribute('aria-pressed', String(isSelected));
+            });
 
             const targetId = btn.getAttribute('data-tab');
             document.querySelectorAll('.portfolio-grid').forEach(grid => {
@@ -199,6 +202,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        if (!name || !email || !message) return;
+
+        const subject = encodeURIComponent(`網站聯絡：${name}`);
+        const body = encodeURIComponent(`姓名：${name}\n電子郵件：${email}\n\n訊息：\n${message}`);
+        window.location.href = `mailto:a0970187258@gmail.com?subject=${subject}&body=${body}`;
     });
 
     /* --------------------------------------------------------------------------

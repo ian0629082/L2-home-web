@@ -81,7 +81,17 @@ body.light-theme {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid #06b6d4;
+    outline-offset: 3px;
+}
+
+.contact-form-note {
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
 
 html {

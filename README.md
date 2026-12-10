@@ -1,137 +1,47 @@
-# 🌟 創意個人履歷網站 (Creative Portfolio Website)
+# Ian Wang 個人作品網站
 
-這是一個基於 **Wix 創意履歷設計風格** 打造的質感個人網頁。採用純前端技術（HTML5, CSS3, JavaScript），結合了現代網頁設計的精髓，如 **磨砂玻璃擬態 (Glassmorphism)**、**動態漸層背景**、以及 **滑鼠感應互動光暈**。
+使用 HTML、CSS 與 JavaScript 製作的個人作品集，展示全端開發、AI 應用及資料分析作品。網站包含深淺色主題、響應式導覽、作品分類與課堂作品分頁。
 
-本網頁專為展示個人簡介、專業技能及作品集而設計，並完美支援行動裝置（RWD 響應式佈局）。
+線上網站：[ian0629082.github.io/L2-home-web](https://ian0629082.github.io/L2-home-web/)
 
-🚀 **Live Demo**: https://ian0629082.github.io/L2-home-web/
+## 本機預覽
 
----
-
-## ✨ 核心特色
-
-1. **👤 首頁自我介紹 (Hero)**
-   - 首頁直接整合個人自我介紹文字與大頭照，訪客一進站就能快速了解你是誰、擅長什麼技術。
-   - 社群連結（GitHub / LinkedIn / Email）直接放在介紹文字下方，方便快速聯繫。
-2. **🗂️ 分類作品集 (Tabbed Portfolio)**
-   - 作品依「課堂實作作品」與「專案作品」分頁籤呈現，切換分頁只顯示對應作品。
-   - 每張作品卡片使用真實截圖當縮圖，**整張縮圖框皆可點擊**，直接開新分頁前往該作品的線上 Demo 網址。
-3. **🏷️ 技術標籤 (Skill Chips)**
-   - 專業技能區塊以標籤（chip）呈現實際使用過的技術，不做主觀熟練度評分。
-4. **🌗 深淺主題一鍵切換**
-   - 支援深色 (Dark) 與淺色 (Light) 模式切換。
-   - 採用 `localStorage` 技術，當訪客重新整理或下次造訪網頁時，**會自動記憶**其先前選擇的主題狀態。
-5. **💫 滑鼠感應光暈 (Interactive Ambient Glow)**
-   - Wix 與 Dribbble 風格的背景漸層大光暈會隨滑鼠移動產生極細微的視差偏移（Parallax），增加視覺的深度與生命力。
-6. **📱 完美響應式設計 (RWD)**
-   - 從超大桌面螢幕到手機裝置，所有卡片排版、字型大小及導覽列（手機版自動收縮為漢堡選單）皆能完美呈現。
-7. **⚡ 極簡高效無依賴**
-   - 無需安裝繁重的 React / Vue 等框架，純 HTML / CSS / Vanilla JS 實作，網頁秒開，極致流暢。
-
----
-
-## 📂 專案檔案結構
-
-```text
-HW2/
-├── index.html            # 網頁結構，包含各語意化區塊與 DOM 節點
-├── style.css             # 樣式表，包含主題變數、玻璃擬態樣式與媒體查詢
-├── script.js             # 主題切換、導覽列、作品分頁籤及滑動監聽邏輯
-├── IMG_1587.JPG          # 個人頭像照片
-├── photo/                # 各作品的展示縮圖截圖
-├── work_log_process.md   # GitHub 專案開發工作日誌流程指南（流程圖與規範）
-├── daily_log.md          # 每日開發工作日誌（實際紀錄與範本）
-└── README.md             # 本操作與部署指南說明文件
-```
-
----
-
-## 🛠️ 本機運行與操作步驟
-
-您可以使用以下幾種方式在本機電腦上開啟並檢視網頁：
-
-### 方法一：直接瀏覽器開啟 (最簡單)
-- 在您的檔案總管中，直接連按兩下雙擊 `index.html`，即可使用預設瀏覽器（Chrome, Edge, Safari 等）開啟網頁。
-
-### 方法二：使用 VS Code Live Server 插件 (推薦)
-1. 用 VS Code 開啟 `HW2` 資料夾。
-2. 在下方狀態列點擊 **"Go Live"**，或者在 `index.html` 上按右鍵選擇 **"Open with Live Server"**。
-3. 瀏覽器將自動打開 `http://127.0.0.1:5500/index.html`，當您修改程式碼時，網頁會即時自動重新整理。
-
-### 方法三：使用 Node.js 本機伺服器
-若您已安裝 Node.js，可以在專案目錄下執行以下指令開啟本機伺服器：
-```bash
-# 使用 npx 啟動輕量伺服器
-npx http-server ./ -p 3000
-```
-接著在瀏覽器輸入 `http://localhost:3000` 即可訪問。
-
----
-
-## 🚀 如何部署至 GitHub Pages (上傳到 GitHub)
-
-GitHub Pages 是一個免費的靜態網頁託管服務，您可以非常輕鬆地將這個個人網站上傳並部署，讓全世界的人都能看到。
-
-### 第一步：在 GitHub 上建立儲存庫 (Repository)
-1. 登入您的 [GitHub](https://github.com/) 帳號。
-2. 點擊右上角的 **`+`** -> **`New repository`**。
-3. 輸入儲存庫名稱（例如：`my-personal-website`）。
-4. 選擇 **`Public`** (必須為公開儲存庫)。
-5. 不要勾選 "Add a README file" (因為專案中已經有 README 了)。
-6. 點擊 **`Create repository`**。
-
-### 第二步：使用 Git 上傳程式碼
-打開終端機（Terminal）或 PowerShell，進入您的專案目錄 `HW2`，依序輸入以下指令：
+在專案根目錄執行：
 
 ```bash
-# 1. 初始化 Git 儲存庫
-git init
-
-# 2. 將所有檔案加入暫存區
-git add .
-
-# 3. 提交檔案並加上說明描述
-git commit -m "feat: init personal portfolio website"
-
-# 4. 設定分支名稱為 main
-git branch -M main
-
-# 5. 關聯到您剛才建立的 GitHub 遠端儲存庫 (請將下面的網址換成您自己的 GitHub 倉庫網址)
-git remote add origin https://github.com/您的帳號/儲存庫名稱.git
-
-# 6. 將程式碼推送上傳至 GitHub
-git push -u origin main
+python -m http.server 3000
 ```
 
-### 第三步：開啟 GitHub Pages 服務
-1. 開啟您的 GitHub 專案網頁，點擊上方的 **`Settings`** (設定)。
-2. 在左側選單中找到 **`Code and automation`** 區塊，點擊 **`Pages`**。
-3. 在 **`Build and deployment`** -> **`Source`** 部分，確保選擇了 **`Deploy from a branch`**。
-4. 在 **`Branch`** 下拉選單中，將預設的 `None` 改為 **`main`**，資料夾選擇 **`/ (root)`**。
-5. 點擊右側的 **`Save`**。
-6. 稍等約 1 到 2 分鐘，重新整理頁面。您會在 Settings -> Pages 頁面最上方看到一行綠色字樣，顯示您的網站已經成功部署，例如：
-   👉 `Your site is live at https://您的帳號.github.io/儲存庫名稱/`
-7. 點擊該連結即可看到您精美的個人網頁！
+接著開啟 `http://localhost:3000/`。首頁、樣式及作品圖片可直接以靜態伺服器預覽；訪客統計與後台功能需要連線至已設定的 Supabase 專案。
 
----
+## 主要檔案
 
-## ✍️ 如何自訂修改成您的資訊？
+| 路徑 | 用途 |
+| --- | --- |
+| `index.html`、`style.css`、`script.js` | 首頁結構、樣式與互動 |
+| `photo/*.webp`、`IMG_1587.webp` | 網頁使用的作品縮圖與頭像 |
+| `analytics.js`、`supabase-config.js` | 訪客與作品點擊統計 |
+| `admin.html`、`admin.css`、`admin.js` | 需登入的統計後台 |
+| `daily_log.md`、`work_log_process.md` | 開發紀錄與流程 |
 
-本專案的程式碼結構清晰，您可以輕鬆做以下修改：
+## 聯絡與社群連結
 
-1. **修改名字與自我介紹**：
-   - 開啟 [index.html](file:///index.html)，搜尋 `Ian Wang`，將姓名與 `hero-description` 段落改為您自己的自我介紹文字。
-2. **替換個人頭像**：
-   - 將您喜歡的個人頭像重新命名為 `IMG_1587.JPG`，並覆蓋專案根目錄下的同名檔案；或者在 [index.html](file:///index.html) 的頭像區域修改 `<img src="IMG_1587.JPG" ...>` 的路徑。
-3. **調整技術標籤**：
-   - 在 [index.html](file:///index.html) 的 `skills` 區塊中，新增或刪除 `<span class="skill-chip">` 項目即可調整顯示的技術標籤。
-4. **修改作品內容**：
-   - 在 `portfolio` 區塊下，`#tab-classroom` 與 `#tab-project` 分別對應「課堂實作作品」與「專案作品」兩個分頁。編輯各個 `<article class="project-card">` 內部的連結、縮圖、標題、文字與技術標籤；縮圖檔案建議放在 `photo/` 資料夾內。
+聯絡表單會依填寫內容開啟訪客的電子郵件程式，建立寄給 `a0970187258@gmail.com` 的草稿。**訪客仍須在郵件程式中確認並寄出**；若裝置沒有設定郵件程式，可直接使用頁面上的電子郵件連結。
 
----
+GitHub 圖示連至 [ian0629082](https://github.com/ian0629082)。目前沒有提供 LinkedIn 個人頁網址，因此頁面沒有放置 LinkedIn 連結；取得正確網址後再加入。
 
-## 📋 開發日誌流程
+## 作品與圖片
 
-本專案附帶了一套標準化的「開發工作日誌流程」：
-- 🛠️ **流程圖與規範說明**：請參考 [work_log_process.md](file:///d:/AI%20class/HW2/work_log_process.md)。
-- 📝 **本專案開發紀錄與日誌範本**：請參考 [daily_log.md](file:///d:/AI%20class/HW2/daily_log.md)。
+作品卡片位於 `index.html` 的 `#tab-project` 與 `#tab-classroom`。每張卡片包含外部作品網址、縮圖、標題、說明、使用技術及供統計使用的 `data-project-id`。修改作品時，請一併檢查這些資訊。
+
+網頁引用已縮小的 WebP 圖片。原始 JPG、PNG 仍保留在專案中，供日後重新裁切或輸出；新增作品縮圖時，建議先產生適合網頁尺寸的 WebP 再引用。
+
+## 統計後台
+
+`analytics.js` 在首頁載入時呼叫 Supabase 的 `record_daily_visit`，訪客點擊作品縮圖時呼叫 `record_project_click`。`admin.html` 透過 Supabase Auth 登入，並讀取 `get_analytics_overview` 與 `get_project_click_stats`。這些資料庫函式與存取規則不在此儲存庫中，部署前須確認 Supabase 端已設定權限。
+
+`supabase-config.js` 中的 publishable key 是前端公開金鑰，不能用它取代 Supabase 的資料庫權限控管。若不需要訪客統計，應一併移除首頁的統計程式引用。
+
+## 部署
+
+此網站可由 GitHub Pages 直接部署儲存庫根目錄。確認 GitHub 儲存庫的 **Settings → Pages** 已選擇主分支與根目錄後，推送變更即可更新網站。網站樣式、圖示與統計程式會載入外部 CDN 與 Supabase，需要網路連線。

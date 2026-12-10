@@ -50,7 +50,19 @@
         tbody.replaceChildren();
         projectsResult.data.forEach((project) => {
             const row = document.createElement('tr');
-            row.innerHTML = `<td>${project.project_title}</td><td><span class="category ${project.project_category}">${categoryLabel(project.project_category)}</span></td><td>${numberFormat.format(project.today_clicks)}</td><td class="total-cell">${numberFormat.format(project.total_clicks)}</td>`;
+            const titleCell = document.createElement('td');
+            titleCell.textContent = project.project_title;
+            const categoryCell = document.createElement('td');
+            const category = document.createElement('span');
+            category.className = `category ${project.project_category === 'project' ? 'project' : 'classroom'}`;
+            category.textContent = categoryLabel(project.project_category);
+            categoryCell.appendChild(category);
+            const todayCell = document.createElement('td');
+            todayCell.textContent = numberFormat.format(project.today_clicks);
+            const totalCell = document.createElement('td');
+            totalCell.className = 'total-cell';
+            totalCell.textContent = numberFormat.format(project.total_clicks);
+            row.append(titleCell, categoryCell, todayCell, totalCell);
             tbody.appendChild(row);
         });
 
