@@ -20,31 +20,29 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --------------------------------------------------------------------------
        1. 深淺色主題切換 (Theme Toggle)
        -------------------------------------------------------------------------- */
-    // 從 localStorage 讀取主題偏好，若無則預設為淺色模式
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    
-    if (savedTheme === 'light') {
-        document.body.classList.add('light-theme');
-        themeIcon.className = 'fa-solid fa-sun';
-    } else {
-        document.body.classList.remove('light-theme');
-        themeIcon.className = 'fa-solid fa-moon';
-    }
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 仍可在本頁切換 */ }
+    let hasSavedTheme = savedTheme === 'light' || savedTheme === 'dark';
+
+    const updateThemeIcon = () => {
+        themeIcon.className = root.classList.contains('light-theme') ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    };
+    updateThemeIcon();
+
+    systemTheme.addEventListener('change', () => {
+        if (!hasSavedTheme) {
+            root.classList.toggle('light-theme', !systemTheme.matches);
+            updateThemeIcon();
+        }
+    });
 
     themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('light-theme');
-        
-        const isLight = document.body.classList.contains('light-theme');
-        if (isLight) {
-            themeIcon.className = 'fa-solid fa-sun';
-            localStorage.setItem('theme', 'light');
-        } else {
-            themeIcon.className = 'fa-solid fa-moon';
-            localStorage.setItem('theme', 'dark');
-        }
-        
-        // 切換主題時添加過渡特效
-        document.body.style.transition = 'background-color 0.4s ease, color 0.4s ease';
+        root.classList.toggle('light-theme');
+        updateThemeIcon();
+        hasSavedTheme = true;
+        try { localStorage.setItem('theme', root.classList.contains('light-theme') ? 'light' : 'dark'); } catch (_) { /* 仍可在本頁切換 */ }
     });
 
     /* --------------------------------------------------------------------------
@@ -126,9 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
        -------------------------------------------------------------------------- */
     const portfolioTabBtns = document.querySelectorAll('.portfolio-tab-btn');
     const classroomGrid = document.getElementById('tab-classroom');
-    const classroomPaginations = document.querySelectorAll('.classroom-pagination');
+    const showMoreButton = document.getElementById('classroom-show-more');
 
-    if (classroomGrid && classroomPaginations.length) {
+    if (classroomGrid && showMoreButton) {
         const cards = Array.from(classroomGrid.querySelectorAll('.project-card'));
         const featuredClassroomTitles = [
             '即時天氣視覺化儀表板',
@@ -147,41 +145,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         cards.sort((a, b) => classroomCardOrder(a) - classroomCardOrder(b));
         cards.forEach(card => classroomGrid.appendChild(card));
-        const pageSize = 9;
-        const pageCount = Math.ceil(cards.length / pageSize);
-
-        const showPage = (page, shouldScroll = false) => {
+        const initialCount = 6;
+        let expanded = false;
+        const updateClassroomCards = () => {
             cards.forEach((card, index) => {
-                card.hidden = Math.floor(index / pageSize) + 1 !== page;
+                card.hidden = !expanded && index >= initialCount;
             });
-            document.querySelectorAll('.classroom-pagination .portfolio-page-btn').forEach(button => {
-                const isCurrent = Number(button.dataset.page) === page;
-                button.classList.toggle('active', isCurrent);
-                button.setAttribute('aria-current', isCurrent ? 'page' : 'false');
-            });
-            if (shouldScroll) {
-                classroomGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            showMoreButton.setAttribute('aria-expanded', String(expanded));
+            showMoreButton.textContent = expanded ? '收起課堂作品' : `顯示更多課堂作品（${cards.length - initialCount} 件）`;
         };
 
-        if (pageCount > 1) {
-            for (let page = 1; page <= pageCount; page += 1) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'portfolio-page-btn';
-                button.dataset.page = page;
-                button.textContent = page;
-                button.setAttribute('aria-label', `第 ${page} 頁`);
-                button.addEventListener('click', () => showPage(page, true));
-                classroomPaginations.forEach(pagination => {
-                    pagination.appendChild(button.cloneNode(true));
-                });
-            }
-            document.querySelectorAll('.classroom-pagination .portfolio-page-btn').forEach(button => {
-                button.addEventListener('click', () => showPage(Number(button.dataset.page), true));
-            });
-            showPage(1);
-        }
+        updateClassroomCards();
+        showMoreButton.addEventListener('click', () => {
+            expanded = !expanded;
+            updateClassroomCards();
+            if (!expanded) classroomGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        showMoreButton.hidden = true;
     }
 
     portfolioTabBtns.forEach(btn => {
@@ -196,16 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.portfolio-grid').forEach(grid => {
                 grid.hidden = grid.id !== targetId;
             });
-            if (classroomPaginations.length) {
-                classroomPaginations.forEach(pagination => {
-                    pagination.hidden = targetId !== 'tab-classroom';
-                });
-            }
+            showMoreButton.hidden = targetId !== 'tab-classroom' || classroomGrid.querySelectorAll('.project-card').length <= 6;
         });
     });
 
     const contactForm = document.getElementById('contact-form');
-    contactForm.addEventListener('submit', (event) => {
+    contactForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         const name = document.getElementById('contact-name').value.trim();
         const email = document.getElementById('contact-email').value.trim();
@@ -217,9 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = `mailto:a0970187258@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    /* --------------------------------------------------------------------------
-       5. 鼠標動態背景光暈跟隨 (Wow Factor: Interactive Background Glow)
-       -------------------------------------------------------------------------- */
     /* --------------------------------------------------------------------------
        5. 捲動視差：以 requestAnimationFrame 維持平順，並尊重減少動態效果偏好
        -------------------------------------------------------------------------- */

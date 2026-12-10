@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行情與土地評估案例｜Ian Wang</title>
+    <meta name="description" content="行情與土地評估案例：整合台中五區的實價登錄、都市計畫與地籍資料，透過互動地圖檢視行情並試算土地開發。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="行情與土地評估案例｜Ian Wang">
+    <meta property="og:description" content="從多源資料處理、行情地圖到土地評估試算。">
+    <meta property="og:url" content="https://ian0629082.github.io/L2-home-web/realty-valuation.html">
+    <meta property="og:image" content="https://ian0629082.github.io/L2-home-web/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 儲存空間可能不可用 */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('light-theme', savedTheme === 'light' || (savedTheme !== 'dark' && !prefersDark));
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html#hero" class="nav-logo"><span class="logo-dot"></span>IAN.DEV</a>
+            <nav class="nav-links" id="nav-menu" aria-label="主要導覽">
+                <a href="index.html#portfolio" class="nav-link">作品總覽</a>
+                <a href="index.html#skills" class="nav-link">專業技能</a>
+                <a href="index.html#contact" class="nav-link">聯絡我</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式"><i class="fa-solid fa-moon"></i></button>
+                <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="開啟選單" aria-controls="nav-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="case-shell">
+                <a class="case-back" href="index.html#portfolio">← 返回作品總覽</a>
+                <p class="case-label">行情與土地評估 · 全端開發 / 資料處理</p>
+                <h1>把分散的地產資料，<br><span class="gradient-text">放到同一張地圖。</span></h1>
+                <p class="case-lead">以台中市五個行政區為範圍，串接實價登錄、都市計畫分區、地籍與道路資料，讓訪客在地圖檢視行情，再以土地條件進行初步開發試算。</p>
+                <div class="case-actions">
+                    <a class="btn btn-primary" href="https://realty-price-valuation.vercel.app/" target="_blank" rel="noopener noreferrer">開啟 Demo <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-secondary" href="https://github.com/ian0629082/realty-price-valuation" target="_blank" rel="noopener noreferrer">查看原始碼 <span aria-hidden="true">↗</span></a>
+                </div>
+                <figure class="case-hero-frame">
+                    <img src="photo/行情與土地評估.webp" alt="行情與土地評估的地圖與統計功能插畫封面" width="1280" height="698">
+                    <figcaption>作品封面示意圖；介面與資料請以 Demo 為準。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">01 / 問題與做法</p><h2>從資料整理到可探索的行情</h2></div>
+                <ol class="case-steps">
+                    <li><span class="case-step-number">01</span><div><h3>整合不同來源</h3><p>離線腳本下載並整理實價登錄資料，補入地理座標、使用分區與道路寬度，再產生網站讀取的靜態 JSON。</p></div></li>
+                    <li><span class="case-step-number">02</span><div><h3>在地圖比較交易</h3><p>行情地圖提供住宅、店面、土地與預售屋等檢視模式。視野統計顯示目前範圍的中位數與常見區間；特殊關係交易另行標示，避免混入一般行情。</p></div></li>
+                    <li><span class="case-step-number">03</span><div><h3>試算土地開發</h3><p>輸入土地坪數、買價與容積率，估算總容積、土地單坪價、營造成本與預計售價，並比較附近成交與預售資訊。</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">02 / 資料範圍</p><h2>先以台中五區驗證流程</h2></div>
+                <div class="case-evaluation">
+                    <div><strong>5 區</strong><h3>原型涵蓋範圍</h3><p>南屯區、南區、大里區、西屯區與北屯區。篩選與地圖檢視圍繞這五區建立。</p></div>
+                    <div><strong>34,992</strong><h3>公開 README 記錄的物件數</h3><p>這是專案 README 所述的資料量，不代表網站上的即時更新筆數或預測準確率。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">03 / 系統架構</p><h2>把大量整理工作留在部署前</h2></div>
+                <div class="case-architecture" aria-label="系統架構：資料來源經 Node.js 腳本處理為靜態 JSON，供 Next.js 與 Leaflet 地圖讀取">
+                    <div><strong>多源資料</strong><span>實價登錄、分區、地籍與道路</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>Node.js 腳本</strong><span>正規化、地理編碼與資料彙整</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>Next.js + Leaflet</strong><span>API Route、篩選與互動地圖</span></div>
+                </div>
+                <p class="case-architecture-note">資料管線輸出靜態 JSON，網站執行時不需地理編碼金鑰。處理步驟、資料檔與功能範圍可在 <a href="https://github.com/ian0629082/realty-price-valuation/blob/main/README.md" target="_blank" rel="noopener noreferrer">專案 README</a> 核對。</p>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">04 / 使用界線</p><h2>試算是初步判斷工具</h2></div>
+                <p class="case-lead">土地評估未納入獎勵容積、容積移轉等增額容積因素；實際可建容積仍須依建築師或主管機關資料確認。資料原型目前聚焦台中五區，擴展至其他縣市需另外對接當地圖資。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container"><div class="footer-logo">IAN.DEV</div><p class="footer-info"><a href="index.html#portfolio">返回作品總覽</a></p><p class="footer-copy">&copy; 2026 Ian Wang. 版權所有。</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

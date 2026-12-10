@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Insight：AI 碳排盤查系統案例｜Ian Wang</title>
+    <meta name="description" content="Carbon Insight 案例：以人工確認、來源追溯與引用核對，將單據抽取和法規問答整合成 AI 碳排盤查展示系統。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="Carbon Insight：AI 碳排盤查系統案例｜Ian Wang">
+    <meta property="og:description" content="帳單抽取、人工審核、可追溯計算與附頁碼的法規問答。">
+    <meta property="og:url" content="https://ian0629082.github.io/L2-home-web/carbon-insight.html">
+    <meta property="og:image" content="https://ian0629082.github.io/L2-home-web/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 私密瀏覽可能停用儲存空間 */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('light-theme', savedTheme === 'light' || (savedTheme !== 'dark' && !prefersDark));
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html#hero" class="nav-logo"><span class="logo-dot"></span>IAN.DEV</a>
+            <nav class="nav-links" id="nav-menu" aria-label="主要導覽">
+                <a href="index.html#portfolio" class="nav-link">作品總覽</a>
+                <a href="index.html#skills" class="nav-link">專業技能</a>
+                <a href="index.html#contact" class="nav-link">聯絡我</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式"><i class="fa-solid fa-moon"></i></button>
+                <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="開啟選單" aria-controls="nav-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="case-shell">
+                <a class="case-back" href="index.html#portfolio">← 返回作品總覽</a>
+                <p class="case-label">CARBON INSIGHT AI · 全端開發 / AI 應用</p>
+                <h1>讓每個排放數字，<br><span class="gradient-text">都能找到來源。</span></h1>
+                <p class="case-lead">把電費單、加油發票與用量表轉成可追溯的排放量；AI 負責讀取與查找，數值經過規則檢查與人工確認後才進入計算流程。</p>
+                <div class="case-actions">
+                    <a class="btn btn-primary" href="https://carbon-insight-phi.vercel.app/" target="_blank" rel="noopener noreferrer">開啟 Demo <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-secondary" href="https://github.com/ian0629082/carbon-insight-ai" target="_blank" rel="noopener noreferrer">查看原始碼 <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="case-note">後端使用 Render 免費方案，閒置後首次開啟可能需要約一分鐘；展示站請使用範例或去識別資料。</p>
+                <figure class="case-hero-frame">
+                    <img src="photo/carbon-insight-cover.webp" alt="Carbon Insight AI 的地球與碳排資料插畫封面" width="1280" height="720">
+                    <figcaption>作品封面插畫；下方展示實際系統的審核與法規問答畫面。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section" id="approach">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">01 / 問題與解法</p><h2>從單據到可查證的排放資料</h2></div>
+                <ol class="case-steps">
+                    <li><span class="case-step-number">01</span><div><h3>讀取分散的單據</h3><p>模型從 PDF 或照片擷取用量與期間，同時留下原文依據。明細加總、度數相減等規則用來找出需要確認的欄位。</p></div></li>
+                    <li><span class="case-step-number">02</span><div><h3>人工確認後才寫入</h3><p>審核頁將原始單據和抽取結果並排。人工確認的資料才會成為活動紀錄，避免模型輸出直接進入排放計算。</p></div></li>
+                    <li><span class="case-step-number">03</span><div><h3>保留計算來源</h3><p>每筆排放量能回看活動量、適用年度的公告係數與來源批次，說明數字如何得出。</p></div></li>
+                </ol>
+                <figure class="case-hero-frame">
+                    <img src="photo/carbon-extraction.png" alt="Carbon Insight 的單據抽取審核頁：左側顯示原始單據，右側顯示待確認的欄位" width="1280" height="900" loading="lazy">
+                    <figcaption>實際介面：原始單據與抽取欄位並列，讓使用者逐項確認。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell case-feature">
+                <div class="case-feature-copy">
+                    <p class="case-label">02 / 法規問答</p>
+                    <h2>回答帶著頁碼與原文</h2>
+                    <p>系統檢索環境部指引與 GHG Protocol，回答附文件頁碼及原文。後端會逐字核對引用是否出自檢索到的段落；引用不足時回答「查無依據」。</p>
+                    <p class="case-small">引用核對針對引文文字，並不代表回答的每一句話都已獲得驗證。</p>
+                </div>
+                <figure class="case-feature-media">
+                    <img src="photo/carbon-rag.png" alt="Carbon Insight 的法規問答頁：回答下方顯示文件出處、頁碼與原文" width="1280" height="900" loading="lazy">
+                    <figcaption>法規問答畫面：回答旁保留文件出處，訪客可查看原文。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section" id="architecture">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">03 / 系統架構</p><h2>前後端分工與資料追溯</h2></div>
+                <div class="case-architecture" aria-label="系統架構：瀏覽器連到 Next.js，Next.js 呼叫 FastAPI，FastAPI 存取 PostgreSQL 與 OpenAI API">
+                    <div><strong>Next.js</strong><span>介面與伺服器端呼叫</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>FastAPI</strong><span>驗證、抽取、檢索與計算</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>PostgreSQL + pgvector</strong><span>活動紀錄、係數與知識庫</span></div>
+                </div>
+                <p class="case-architecture-note">FastAPI 依功能呼叫 OpenAI API；瀏覽器不直接持有後端共用金鑰。重要設計取捨與測試記錄可在 <a href="https://github.com/ian0629082/carbon-insight-ai" target="_blank" rel="noopener noreferrer">專案儲存庫</a>查閱。</p>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface" id="evaluation">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">04 / 評估與限制</p><h2>用可重跑的資料檢查設計</h2></div>
+                <div class="case-evaluation">
+                    <div><strong>50 / 50</strong><h3>合成單據核心欄位</h3><p>評估集中的活動類型、用量、單位與計費迄日皆正確；這是合成帳單結果，尚不能代表真實單據表現。</p><a href="https://github.com/ian0629082/carbon-insight-ai/blob/main/eval/results/extraction/gpt-6-luna/report.md" target="_blank" rel="noopener noreferrer">查看評估報告 ↗</a></div>
+                    <div><strong>77%</strong><h3>法規檢索 Recall@6</h3><p>39 題評估中，前 6 段包含標準答案頁的比例。題數有限，指標需連同題型與人工複核範圍一起解讀。</p><a href="https://github.com/ian0629082/carbon-insight-ai/blob/main/eval/results/rag/gpt-6-luna/report.md" target="_blank" rel="noopener noreferrer">查看評估報告 ↗</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container"><div class="footer-logo">IAN.DEV</div><p class="footer-info"><a href="index.html#portfolio">返回作品總覽</a></p><p class="footer-copy">&copy; 2026 Ian Wang. 版權所有。</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

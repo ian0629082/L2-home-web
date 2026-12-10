@@ -28,7 +28,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         void recordDailyVisit();
 
-        document.querySelectorAll('.project-preview[data-project-id]').forEach((link) => {
+        document.querySelectorAll('.project-preview[data-project-id], .project-demo[data-project-id]').forEach((link) => {
             link.addEventListener('click', () => {
                 void recordProjectClick(link.dataset.projectId);
             });

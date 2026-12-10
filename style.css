@@ -1,13 +1,14 @@
 /* ==========================================================================
    Ian Wang Portfolio - Core CSS Style Sheet
    Includes: Design Tokens, Dark/Light Themes, Glassmorphism, Responsive Grid,
-             Micro-animations, and custom Wix-inspired styles.
+             and Micro-animations.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Design System & Variables
    -------------------------------------------------------------------------- */
 :root {
+    color-scheme: dark;
     /* Fonts */
     --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
     --font-body: 'Inter', -apple-system, sans-serif;
@@ -19,7 +20,7 @@
     --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     --text-primary: #f3f4f6;
     --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
+    --text-muted: #a6afbf;
     
     --primary-gradient: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
     --secondary-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
@@ -46,14 +47,15 @@
 }
 
 /* Light Theme Variables */
-body.light-theme {
+html.light-theme {
+    color-scheme: light;
     --bg-color: #f6f8fd;
     --card-bg: rgba(255, 255, 255, 0.75);
     --card-border: rgba(0, 0, 0, 0.06);
     --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
     --text-primary: #1e293b;
     --text-secondary: #475569;
-    --text-muted: #94a3b8;
+    --text-muted: #52647b;
     
     --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #0891b2 100%);
     --secondary-gradient: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
@@ -178,7 +180,7 @@ img {
     border-color: rgba(255, 255, 255, 0.15);
 }
 
-body.light-theme .glass-card:hover {
+html.light-theme .glass-card:hover {
     border-color: rgba(0, 0, 0, 0.12);
 }
 
@@ -228,7 +230,7 @@ body.light-theme .glass-card:hover {
     transform: translateY(-3px);
 }
 
-body.light-theme .btn-secondary:hover {
+html.light-theme .btn-secondary:hover {
     background: rgba(0, 0, 0, 0.05);
 }
 
@@ -394,7 +396,7 @@ body.light-theme .btn-secondary:hover {
     transform: scale(1.05);
 }
 
-body.light-theme .theme-btn:hover, body.light-theme .mobile-toggle:hover {
+html.light-theme .theme-btn:hover, html.light-theme .mobile-toggle:hover {
     background: rgba(0, 0, 0, 0.05);
 }
 
@@ -408,9 +410,9 @@ body.light-theme .theme-btn:hover, body.light-theme .mobile-toggle:hover {
 .hero-section {
     position: relative;
     overflow: hidden;
-    padding-top: 160px;
-    padding-bottom: 100px;
-    min-height: calc(100vh - 80px);
+    padding-top: 128px;
+    padding-bottom: 72px;
+    min-height: 0;
     display: flex;
     align-items: center;
 }
@@ -468,37 +470,68 @@ body.light-theme .theme-btn:hover, body.light-theme .mobile-toggle:hover {
 }
 
 .badge {
-    padding: 8px 16px;
-    background: rgba(168, 85, 247, 0.1);
-    border: 1px solid rgba(168, 85, 247, 0.2);
+    padding: 0;
     color: #c084fc;
-    border-radius: 100px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 24px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 20px;
     font-family: var(--font-heading);
-    letter-spacing: 0.5px;
+    letter-spacing: 1.4px;
 }
 
-body.light-theme .badge {
-    background: rgba(124, 58, 237, 0.08);
+html.light-theme .badge {
     color: #6d28d9;
-    border-color: rgba(124, 58, 237, 0.15);
 }
 
 .hero-title {
     font-family: var(--font-heading);
     font-weight: 800;
-    font-size: 3.8rem;
-    line-height: 1.15;
-    margin-bottom: 16px;
+    font-size: clamp(2.7rem, 4vw, 3.75rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-title-subline {
+    display: block;
 }
 
 .hero-description {
     font-size: 1.1rem;
     color: var(--text-secondary);
-    margin-bottom: 36px;
-    max-width: 540px;
+    margin-bottom: 16px;
+    max-width: 590px;
+}
+
+.hero-description + .hero-description {
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.hero-actions .btn {
+    min-height: 48px;
+    flex: 0 1 auto;
+}
+
+.hero-work-count {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 20px;
+}
+
+.hero-work-count strong {
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-work-count span {
+    margin: 0 9px;
+    color: var(--card-border);
 }
 
 /* Right Visual Area */
@@ -518,7 +551,7 @@ body.light-theme .badge {
     justify-content: center;
     align-items: center;
     gap: 28px;
-    min-height: 450px;
+    min-height: 360px;
     text-align: center;
 }
 
@@ -557,57 +590,18 @@ body.light-theme .badge {
 }
 
 /* --------------------------------------------------------------------------
-   6. About Section
-   -------------------------------------------------------------------------- */
-.about-stats-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    padding: 40px;
-    text-align: center;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
-    border-color: rgba(6, 182, 212, 0.15);
-}
-
-.stat-box {
-    padding: 20px 0;
-}
-
-.stat-box:not(:last-child) {
-    border-bottom: 1px solid var(--card-border);
-}
-
-.stat-number {
-    font-family: var(--font-heading);
-    font-size: 3.5rem;
-    font-weight: 800;
-    display: block;
-    line-height: 1;
-    margin-bottom: 8px;
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.stat-label {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-/* --------------------------------------------------------------------------
-   7. Skills Section
+   6. Skills Section
    -------------------------------------------------------------------------- */
 .skills-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    max-width: 900px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1000px;
     margin: 0 auto;
-    gap: 30px;
+    gap: 18px;
 }
 
 .skills-category {
-    padding: 36px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -617,7 +611,7 @@ body.light-theme .badge {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .category-icon {
@@ -636,11 +630,11 @@ body.light-theme .badge {
 .skill-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .skill-chip {
-    padding: 10px 18px;
+    padding: 8px 13px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--card-border);
     border-radius: 12px;
@@ -656,7 +650,7 @@ body.light-theme .badge {
     color: #06b6d4;
 }
 
-body.light-theme .skill-chip i {
+html.light-theme .skill-chip i {
     color: #0891b2;
 }
 
@@ -667,12 +661,12 @@ body.light-theme .skill-chip i {
     box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
 }
 
-body.light-theme .skill-chip:hover {
+html.light-theme .skill-chip:hover {
     background: rgba(0, 0, 0, 0.02);
 }
 
 /* --------------------------------------------------------------------------
-   8. Portfolio Section
+   7. Portfolio Section
    -------------------------------------------------------------------------- */
 .portfolio-tabs {
     display: flex;
@@ -715,44 +709,19 @@ body.light-theme .skill-chip:hover {
     display: none;
 }
 
-/* 作品卡本身也會在切換頁碼時使用 hidden，需覆蓋卡片的 display: flex。 */
+/* 課堂作品展開時使用 hidden，需覆蓋卡片的 display: flex。 */
 .project-card[hidden] {
     display: none !important;
 }
 
-.portfolio-pagination {
+.classroom-show-more {
     display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 32px;
+    margin: 30px auto 0;
+    min-height: 46px;
 }
 
-.portfolio-pagination--top {
-    margin-top: -16px;
-    margin-bottom: 24px;
-}
-
-.portfolio-pagination[hidden] {
-    display: none;
-}
-
-.portfolio-page-btn {
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--card-border);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    font: inherit;
-    transition: all var(--transition-fast) ease;
-}
-
-.portfolio-page-btn:hover,
-.portfolio-page-btn.active {
-    background: var(--primary-gradient);
-    border-color: transparent;
-    color: #ffffff;
+.classroom-show-more[hidden] {
+    display: none !important;
 }
 
 .project-card {
@@ -775,48 +744,6 @@ body.light-theme .skill-chip:hover {
     height: 100%;
     object-fit: cover;
     transition: transform var(--transition-normal);
-}
-
-/* CSS-only Beautiful Project Placeholders */
-.project-placeholder-img {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform var(--transition-normal);
-}
-
-.proj-img-1 {
-    background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
-}
-
-.proj-img-2 {
-    background: linear-gradient(135deg, #062f4f 0%, #000000 100%);
-}
-
-.proj-img-3 {
-    background: linear-gradient(135deg, #180026 0%, #451254 100%);
-}
-
-body.light-theme .proj-img-1 {
-    background: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 100%);
-}
-
-body.light-theme .proj-img-2 {
-    background: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 100%);
-}
-
-body.light-theme .proj-img-3 {
-    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
-}
-
-.project-icon {
-    font-size: 3rem;
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    opacity: 0.8;
 }
 
 .project-overlay {
@@ -856,7 +783,6 @@ body.light-theme .proj-img-3 {
     transform: scale(1);
 }
 
-.project-card:hover .project-placeholder-img,
 .project-card:hover .project-thumb-img {
     transform: scale(1.08);
 }
@@ -871,6 +797,9 @@ body.light-theme .proj-img-3 {
 .project-meta {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--text-muted);
@@ -882,8 +811,13 @@ body.light-theme .proj-img-3 {
     color: #06b6d4;
 }
 
-body.light-theme .project-tag {
+html.light-theme .project-tag {
     color: #0891b2;
+}
+
+.project-context {
+    color: var(--text-secondary);
+    text-transform: none;
 }
 
 .project-title {
@@ -918,8 +852,48 @@ body.light-theme .project-tag {
     color: var(--text-secondary);
 }
 
-body.light-theme .project-tech span {
+html.light-theme .project-tech span {
     background: rgba(0, 0, 0, 0.03);
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 16px;
+    margin-top: 22px;
+}
+
+.project-action {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+}
+
+.project-action:hover,
+.project-action:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.project-action--primary {
+    color: #20c3dd;
+}
+
+html.light-theme .project-action--primary {
+    color: #087d9b;
+}
+
+.project-runtime-note {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -973,7 +947,7 @@ body.light-theme .project-tech span {
     font-size: 1.25rem;
 }
 
-body.light-theme .detail-icon {
+html.light-theme .detail-icon {
     background: rgba(8, 145, 178, 0.08);
     color: #0891b2;
 }
@@ -1052,7 +1026,7 @@ body.light-theme .detail-icon {
     padding: 40px 0;
 }
 
-body.light-theme .footer {
+html.light-theme .footer {
     background: rgba(0, 0, 0, 0.02);
 }
 
@@ -1062,9 +1036,10 @@ body.light-theme .footer {
     min-width: 0;
     margin: 0 auto;
     padding: 0 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 10px 32px;
 }
 
 .footer-logo {
@@ -1078,6 +1053,22 @@ body.light-theme .footer {
 .footer-info {
     font-size: 0.9rem;
     color: var(--text-muted);
+}
+
+.footer-info {
+    justify-self: end;
+}
+
+.footer-copy,
+.footer-privacy {
+    grid-column: 1 / -1;
+}
+
+.footer-privacy {
+    max-width: 780px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
 }
 
 .social-links {
@@ -1106,7 +1097,7 @@ body.light-theme .footer {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-body.light-theme .social-links a:hover {
+html.light-theme .social-links a:hover {
     border-color: rgba(0, 0, 0, 0.15);
 }
 
@@ -1116,7 +1107,7 @@ body.light-theme .social-links a:hover {
 @media (max-width: 1024px) {
     .hero-container {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 30px;
     }
     
     .hero-visual {
@@ -1125,8 +1116,19 @@ body.light-theme .social-links a:hover {
         width: 100%;
     }
 
-    .skills-grid {
-        grid-template-columns: 1fr;
+    .avatar-card {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 0;
+        padding: 20px;
+        text-align: left;
+        gap: 18px;
+    }
+
+    .avatar-wrapper {
+        width: 88px;
+        height: 88px;
+        flex: 0 0 88px;
     }
 
     .portfolio-grid {
@@ -1198,9 +1200,13 @@ body.light-theme .social-links a:hover {
     }
 
     .footer-container {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 20px;
         text-align: center;
+    }
+
+    .footer-info {
+        justify-self: center;
     }
 }
 
@@ -1242,8 +1248,8 @@ body.menu-open {
 @media (max-width: 900px) {
     .hero-section {
         min-height: auto;
-        padding-top: 140px;
-        padding-bottom: 80px;
+        padding-top: 116px;
+        padding-bottom: 64px;
     }
 
     .hero-container {
@@ -1397,41 +1403,32 @@ body.menu-open {
     }
 
     .avatar-card {
-        flex-direction: column;
-        text-align: center;
+        flex-direction: row;
+        text-align: left;
         min-height: 0;
-        gap: 16px;
+        gap: 14px;
     }
 
     .avatar-wrapper {
-        width: 112px;
-        height: 112px;
-        flex: 0 0 112px;
+        width: 72px;
+        height: 72px;
+        flex: 0 0 72px;
     }
 
     .portfolio-tabs {
-        align-items: stretch;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         margin-bottom: 28px;
     }
 
     .portfolio-tab-btn {
         width: 100%;
-        padding: 12px 20px;
-        font-size: 1rem;
+        padding: 12px 8px;
+        font-size: 0.9rem;
     }
 
     .portfolio-grid {
         gap: 20px;
-    }
-
-    .portfolio-pagination {
-        margin-top: 24px;
-    }
-
-    .portfolio-pagination--top {
-        margin-top: -4px;
-        margin-bottom: 20px;
     }
 
     .contact-grid {
@@ -1465,6 +1462,9 @@ body.menu-open {
 }
 
 @media (max-width: 420px) {
+    .hero-actions .btn {
+        flex: 1 1 100%;
+    }
     .nav-container,
     .section-container,
     .hero-container,

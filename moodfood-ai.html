@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodFood AI 案例｜Ian Wang</title>
+    <meta name="description" content="MoodFood AI 團隊專案案例：從心情與用餐條件推薦餐廳，並串接收藏、回饋、每週心情與照片飲食紀錄。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="MoodFood AI 案例｜Ian Wang">
+    <meta property="og:description" content="以心情選餐廳，串接收藏、用餐回饋與飲食紀錄。">
+    <meta property="og:url" content="https://ian0629082.github.io/L2-home-web/moodfood-ai.html">
+    <meta property="og:image" content="https://ian0629082.github.io/L2-home-web/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 儲存空間可能不可用 */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('light-theme', savedTheme === 'light' || (savedTheme !== 'dark' && !prefersDark));
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html#hero" class="nav-logo"><span class="logo-dot"></span>IAN.DEV</a>
+            <nav class="nav-links" id="nav-menu" aria-label="主要導覽">
+                <a href="index.html#portfolio" class="nav-link">作品總覽</a>
+                <a href="index.html#skills" class="nav-link">專業技能</a>
+                <a href="index.html#contact" class="nav-link">聯絡我</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式"><i class="fa-solid fa-moon"></i></button>
+                <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="開啟選單" aria-controls="nav-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="case-shell">
+                <a class="case-back" href="index.html#portfolio">← 返回作品總覽</a>
+                <p class="case-label">MOODFOOD AI · 團隊專案 / AI 應用</p>
+                <h1>讓「今天吃什麼」，<br><span class="gradient-text">從心情開始。</span></h1>
+                <p class="case-lead">把定位、心情與用餐條件變成可操作的推薦流程；從找到餐廳，到收藏、用餐回饋與照片飲食紀錄，讓選擇和事後記錄留在同一個 Web App。</p>
+                <div class="case-actions">
+                    <a class="btn btn-primary" href="https://moodfood-ai.onrender.com/" target="_blank" rel="noopener noreferrer">開啟 Demo <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-secondary" href="https://github.com/ian0629082/moodfood-ai" target="_blank" rel="noopener noreferrer">查看原始碼 <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="case-note">此為團隊作品，以下說明系統整體功能。Demo 需要登入；Render 免費方案閒置後首次開啟可能需等待 30～60 秒。</p>
+                <figure class="case-hero-frame">
+                    <img src="photo/MoodFood AI 智慧餐廳推薦與飲食紀錄系統.webp" alt="MoodFood AI 的手機優先介面插畫封面" width="704" height="396">
+                    <figcaption>作品封面示意圖；實際操作與介面請以 Demo 為準。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">01 / 核心流程</p><h2>從推薦走到用餐後的回饋</h2></div>
+                <ol class="case-steps">
+                    <li><span class="case-step-number">01</span><div><h3>依心情與條件找餐廳</h3><p>使用者提供位置、心情、用餐動機、價位與距離。後端查詢 Google Places 的即時餐廳資料，再以 OpenAI 產生推薦文案；結果不足時可放寬條件補足。</p></div></li>
+                    <li><span class="case-step-number">02</span><div><h3>保留個人選擇</h3><p>使用者可收藏餐廳、選定後開啟導航，並在用餐後留下星等回饋。高評分清單與是否重複推薦會參考先前的評分。</p></div></li>
+                    <li><span class="case-step-number">03</span><div><h3>記錄心情與飲食</h3><p>每日心情彙整成每週圖表；飲食紀錄可上傳餐點照片、記下金額與日期，並顯示 AI 估算熱量及每週統計。</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">02 / 互動設計</p><h2>讓選擇變得更容易</h2></div>
+                <div class="case-evaluation">
+                    <div><strong>3 間</strong><h3>首輪推薦餐廳</h3><p>推薦流程以三間餐廳為目標，並提供「換一批」與不足時的次輪放寬搜尋。這是功能設定，不是推薦品質指標。</p></div>
+                    <div><strong>3 抽</strong><h3>每日命運扭蛋</h3><p>不想逐項比較時，可在指定範圍內隨機抽餐廳；每日上限三次，抽選紀錄存於後端，跨裝置維持一致。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">03 / 系統架構</p><h2>讓第三方金鑰留在後端</h2></div>
+                <div class="case-architecture" aria-label="系統架構：手機或桌面瀏覽器連至 Django，Django 存取 Supabase PostgreSQL，並由後端呼叫 Google Places 與 OpenAI">
+                    <div><strong>瀏覽器</strong><span>手機優先的選餐與紀錄介面</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>Django</strong><span>推薦流程、會員與紀錄管理</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>Supabase PostgreSQL</strong><span>收藏、回饋與心情等資料</span></div>
+                </div>
+                <p class="case-architecture-note">Django 後端依功能呼叫 Google Places 與 OpenAI；第三方 API 金鑰不放在前端。功能與資料規則可從 <a href="https://github.com/ian0629082/moodfood-ai/blob/main/README.md" target="_blank" rel="noopener noreferrer">專案 README</a> 查閱。</p>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">04 / 使用界線</p><h2>展示功能，也說清楚條件</h2></div>
+                <p class="case-lead">推薦功能需登入、取得位置，並依賴第三方餐廳資料與 AI 服務。照片熱量為影像估算值，不能視為精確營養分析；展示站請避免上傳敏感個人照片。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container"><div class="footer-logo">IAN.DEV</div><p class="footer-info"><a href="index.html#portfolio">返回作品總覽</a></p><p class="footer-copy">&copy; 2026 Ian Wang. 版權所有。</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

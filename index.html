@@ -3,8 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ian Wang | Creative Portfolio</title>
-    <meta name="description" content="Ian Wang 的個人作品集，展示全端開發、AI 應用與資料分析作品，以及使用的技術與聯絡方式。">
+    <title>Ian Wang｜軟體工程師・全端開發與 AI 應用</title>
+    <meta name="description" content="Ian Wang 的軟體工程師作品集，展示全端開發、AI 應用與資料分析專案，以及實際使用的技術與聯絡方式。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="Ian Wang｜軟體工程師・全端開發與 AI 應用">
+    <meta property="og:description" content="從全端網站到 AI 應用，查看 Ian Wang 的專案作品與實作成果。">
+    <meta property="og:url" content="https://ian0629082.github.io/L2-home-web/">
+    <meta property="og:image" content="https://ian0629082.github.io/L2-home-web/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 私密瀏覽可能停用儲存空間 */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('light-theme', savedTheme === 'light' || (savedTheme !== 'dark' && !prefersDark));
+        })();
+    </script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,9 +69,9 @@
         <div class="hero-container">
             <!-- Left Content -->
             <div class="hero-content" data-parallax="0.12">
-                <div class="badge">👋 歡迎來到我的個人網站</div>
+                <div class="badge">軟體工程師作品集 · 台中</div>
                 <h1 class="hero-title">
-                    Hi, 我是 <span class="gradient-text">Ian Wang</span>
+                    我是 <span class="gradient-text">Ian Wang</span><span class="hero-title-subline">全端開發 × AI 應用</span>
                 </h1>
                 <p class="hero-description">
                     我有網站前後端與 Flutter App 的開發經驗，使用 FastAPI 開發過 API，也處理過 Keycloak 登入驗證。寫程式時，我喜歡弄清楚功能背後怎麼運作，再一步步把它完成。
@@ -61,6 +79,11 @@
                 <p class="hero-description">
                     最近我完成了 AI 與數據分析應用的職訓課程，將 Python、資料分析與機器學習用在實作作品中。接下來希望朝全端工程師或 AI 應用工程師發展，做出能在實際情境中派上用場的產品。
                 </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#portfolio">查看作品 <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="btn btn-secondary" href="#contact">聯絡我 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <p class="hero-work-count"><strong>3</strong> 件專案作品 <span aria-hidden="true">/</span> <strong>10</strong> 件課堂實作</p>
                 <div class="social-links">
                     <a href="https://github.com/ian0629082" target="_blank" rel="noopener noreferrer" aria-label="Ian Wang 的 GitHub"><i class="fa-brands fa-github"></i></a>
                     <a href="mailto:a0970187258@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
@@ -72,7 +95,7 @@
                 <!-- Avatar Card -->
                 <div class="avatar-card glass-card">
                     <div class="avatar-wrapper">
-                        <img src="IMG_1587.webp" alt="Ian Wang's Avatar" class="avatar-img">
+                        <img src="IMG_1587.webp" alt="Ian Wang 的個人照片" class="avatar-img">
                     </div>
                     <div class="avatar-info">
                         <h3>Ian Wang</h3>
@@ -96,10 +119,7 @@
                 <button type="button" class="portfolio-tab-btn active" data-tab="tab-project" aria-controls="tab-project" aria-pressed="true">專案作品</button>
                 <button type="button" class="portfolio-tab-btn" data-tab="tab-classroom" aria-controls="tab-classroom" aria-pressed="false">課堂實作作品</button>
             </div>
-            <nav class="portfolio-pagination portfolio-pagination--top classroom-pagination" aria-label="課堂實作作品頁碼" hidden></nav>
-
             <div class="portfolio-grid" id="tab-classroom" hidden>
-                <!-- AIoT 智慧監控平台 -->
                 <article class="project-card glass-card">
                     <a href="https://aiot-new-five.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="aiot-monitor" aria-label="查看 AIoT 溫濕度智慧監控平台">
                         <img src="photo/AIoT 溫濕度智慧監控平台.webp" alt="AIoT 溫濕度智慧監控平台縮圖" class="project-thumb-img" loading="lazy">
@@ -113,7 +133,7 @@
                         </div>
                         <h3 class="project-title">AIoT 溫濕度智慧監控平台</h3>
                         <p class="project-desc">
-                            整合感測資料與網頁介面，提供溫度、濕度資訊的即時智慧監控平台。
+                            將感測器的溫濕度資料送到網頁呈現，練習資料傳送與即時監控介面的整合。
                         </p>
                         <div class="project-tech">
                             <span>HTML</span>
@@ -124,7 +144,6 @@
                     </div>
                 </article>
 
-                <!-- 3 -->
                 <article class="project-card glass-card">
                     <a href="https://prompt-image-generator.streamlit.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="image-generator" aria-label="查看超級圖像產生器">
                         <div class="project-overlay">
@@ -138,16 +157,16 @@
                         </div>
                         <h3 class="project-title">超級圖像產生器</h3>
                         <p class="project-desc">
-                            透過提示詞產生圖像的工具網頁。
+                            輸入提示詞後產生圖像，練習把生成流程與網頁操作介面串接起來。
                         </p>
                         <div class="project-tech">
                             <span>TypeScript</span>
                             <span>Python</span>
                         </div>
+                        <p class="project-runtime-note">首次開啟示範可能需要稍候。</p>
                     </div>
                 </article>
 
-                <!-- 4 -->
                 <article class="project-card glass-card">
                     <a href="https://l6-hw4-ian.streamlit.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="linear-outlier" aria-label="查看線性迴歸和異常值偵測">
                         <div class="project-overlay">
@@ -161,15 +180,15 @@
                         </div>
                         <h3 class="project-title">線性迴歸和異常值偵測</h3>
                         <p class="project-desc">
-                            以線性迴歸模型分析資料並偵測異常值的練習專案。
+                            以線性迴歸觀察資料趨勢，並標示偏離趨勢的樣本，練習解讀模型結果。
                         </p>
                         <div class="project-tech">
                             <span>Python</span>
                         </div>
+                        <p class="project-runtime-note">首次開啟示範可能需要稍候。</p>
                     </div>
                 </article>
 
-                <!-- 5 -->
                 <article class="project-card glass-card">
                     <a href="https://l6-hw-5-machine-learning.vercel.app" target="_blank" rel="noopener" class="project-preview" data-project-id="ml-algorithms" aria-label="查看十大機器學習演算法動態學習平台">
                         <div class="project-overlay">
@@ -183,7 +202,7 @@
                         </div>
                         <h3 class="project-title">十大機器學習演算法動態學習平台</h3>
                         <p class="project-desc">
-                            以互動方式介紹並示範十種機器學習演算法的學習平台。
+                            將十種機器學習演算法做成互動展示，透過操作與視覺結果理解不同方法。
                         </p>
                         <div class="project-tech">
                             <span>TypeScript</span>
@@ -192,7 +211,6 @@
                     </div>
                 </article>
 
-                <!-- 6 -->
                 <article class="project-card glass-card">
                     <a href="https://ian0629082.github.io/Kaggle-50-Startups-Profit-Prediction/" target="_blank" rel="noopener" class="project-preview" data-project-id="startup-profit" aria-label="查看 Kaggle 50 Startups 利潤預測">
                         <div class="project-overlay">
@@ -206,7 +224,7 @@
                         </div>
                         <h3 class="project-title">Kaggle 50 Startups 利潤預測</h3>
                         <p class="project-desc">
-                            使用 Kaggle 50 Startups 資料集預測公司利潤的分析專案。
+                            使用 Kaggle 50 Startups 資料探索投入與利潤的關係，並以預測介面呈現模型結果。
                         </p>
                         <div class="project-tech">
                             <span>HTML</span>
@@ -216,7 +234,6 @@
                     </div>
                 </article>
 
-                <!-- 7 -->
                 <article class="project-card glass-card">
                     <a href="https://l-11-lris-classification.streamlit.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="iris-classifier" aria-label="查看鳶尾花品種分類器">
                         <div class="project-overlay">
@@ -230,15 +247,15 @@
                         </div>
                         <h3 class="project-title">鳶尾花品種分類器</h3>
                         <p class="project-desc">
-                            以機器學習分類鳶尾花品種的練習專案。
+                            以鳶尾花特徵建立分類模型，讓使用者輸入資料並查看預測的品種。
                         </p>
                         <div class="project-tech">
                             <span>Python</span>
                         </div>
+                        <p class="project-runtime-note">首次開啟示範可能需要稍候。</p>
                     </div>
                 </article>
 
-                <!-- 8 -->
                 <article class="project-card glass-card">
                     <a href="https://l13-svmdemo.streamlit.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="svm-3d" aria-label="查看 SVM 技巧 3D 互動">
                         <div class="project-overlay">
@@ -252,15 +269,15 @@
                         </div>
                         <h3 class="project-title">SVM 技巧 3D 互動</h3>
                         <p class="project-desc">
-                            以 3D 互動視覺化呈現 SVM 分類技巧的展示專案。
+                            用 3D 視覺化呈現 SVM 分類結果，幫助觀察資料點與分類邊界的關係。
                         </p>
                         <div class="project-tech">
                             <span>Python</span>
                         </div>
+                        <p class="project-runtime-note">首次開啟示範可能需要稍候。</p>
                     </div>
                 </article>
 
-                <!-- 9 -->
                 <article class="project-card glass-card">
                     <a href="https://dic9-moviecrawler-practise.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="movie-crawler" aria-label="查看電影爬蟲練習">
                         <div class="project-overlay">
@@ -274,7 +291,7 @@
                         </div>
                         <h3 class="project-title">電影爬蟲練習</h3>
                         <p class="project-desc">
-                            爬取電影相關資料並呈現的練習專案。
+                            擷取並整理電影相關資料，再以網頁介面呈現，練習從資料取得到展示的流程。
                         </p>
                         <div class="project-tech">
                             <span>HTML</span>
@@ -283,7 +300,6 @@
                     </div>
                 </article>
 
-                <!-- 10 -->
                 <article class="project-card glass-card">
                     <a href="https://hw-10-weather-windy.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="weather-dashboard" aria-label="查看即時天氣視覺化儀表板">
                         <div class="project-overlay">
@@ -297,7 +313,7 @@
                         </div>
                         <h3 class="project-title">即時天氣視覺化儀表板</h3>
                         <p class="project-desc">
-                            呈現即時天氣資料的視覺化儀表板。
+                            將即時天氣資料整理成儀表板，練習在同一畫面呈現多種氣象資訊。
                         </p>
                         <div class="project-tech">
                             <span>HTML</span>
@@ -306,7 +322,6 @@
                     </div>
                 </article>
 
-                <!-- 11 -->
                 <article class="project-card glass-card">
                     <a href="https://ian0629082.github.io/Flappy-Bird-AI/" target="_blank" rel="noopener" class="project-preview" data-project-id="flappy-neuro" aria-label="查看 Flappy-Bird-Neuro">
                         <img src="photo/Flappy-Bird-Neuro.webp" alt="Flappy-Bird-Neuro 縮圖" class="project-thumb-img" loading="lazy">
@@ -320,7 +335,7 @@
                         </div>
                         <h3 class="project-title">Flappy-Bird-Neuro</h3>
                         <p class="project-desc">
-                            結合 AI 與網頁技術打造的 Flappy Bird 遊戲實作。
+                            把 Flappy Bird 遊戲與 AI 控制結合，以可操作的畫面展示遊戲與模型互動。
                         </p>
                         <div class="project-tech">
                             <span>HTML</span>
@@ -329,13 +344,12 @@
                     </div>
                 </article>
             </div>
-            <nav class="portfolio-pagination classroom-pagination" aria-label="課堂實作作品頁碼" hidden></nav>
+            <button class="classroom-show-more btn btn-secondary" id="classroom-show-more" type="button" aria-controls="tab-classroom" aria-expanded="false" hidden>顯示更多課堂作品（4 件） <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
 
             <div class="portfolio-grid" id="tab-project">
-                <!-- Carbon Insight AI -->
                 <article class="project-card glass-card">
                     <a href="https://carbon-insight-phi.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="carbon-insight" aria-label="查看 Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）">
-                        <img src="photo/碳排資料管理與去識別準備工具.webp" alt="Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）縮圖" class="project-thumb-img" loading="lazy">
+                        <img src="photo/carbon-insight-cover.webp" alt="Carbon Insight AI 的地球與碳排資料插畫封面" class="project-thumb-img" loading="lazy">
                         <div class="project-overlay">
                             <span class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                         </div>
@@ -346,24 +360,24 @@
                         </div>
                         <h3 class="project-title">Carbon Insight：AI 碳排盤查系統（單據抽取＋法規 RAG）</h3>
                         <p class="project-desc">
-                            上傳電費單、加油發票，AI 讀出用量並經人工確認，再換算成每個數字都能追溯來源的排放量。法規問答以 RAG 檢索環境部指引與 GHG Protocol，每個回答都附頁碼與原文，引用由系統逐字核對，文件沒寫的就回答查無依據。
+                            將帳單抽取、人工確認與排放量計算串成可追溯流程；法規問答附文件頁碼與經核對的引文。
                         </p>
                         <div class="project-tech">
-                            <span>Python</span>
-                            <span>API 串接</span>
                             <span>Next.js</span>
                             <span>FastAPI</span>
                             <span>PostgreSQL</span>
-                            <span>pgvector</span>
                             <span>RAG</span>
-                            <span>OpenAI</span>
                             <span>Docker</span>
-                            <span>GitHub Actions</span>
                         </div>
+                        <div class="project-actions">
+                            <a href="carbon-insight.html" class="project-action project-action--primary">閱讀案例</a>
+                            <a href="https://carbon-insight-phi.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-action project-demo" data-project-id="carbon-insight">開啟 Demo <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/ian0629082/carbon-insight-ai" target="_blank" rel="noopener noreferrer" class="project-action">原始碼 <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <p class="project-runtime-note">後端閒置時首次載入可能較久；請使用範例資料。</p>
                     </div>
                 </article>
 
-                <!-- 11 -->
                 <article class="project-card glass-card">
                     <a href="https://realty-price-valuation.vercel.app/" target="_blank" rel="noopener" class="project-preview" data-project-id="realty-valuation" aria-label="查看行情與土地評估">
                         <div class="project-overlay">
@@ -377,17 +391,22 @@
                         </div>
                         <h3 class="project-title">行情與土地評估</h3>
                         <p class="project-desc">
-                            提供不動產行情與土地評估資訊的網頁應用。
+                            整合台中五區的實價登錄、都市計畫分區與地籍資料，在地圖檢視行情，並依坪數、買價及容積率試算土地開發。
                         </p>
                         <div class="project-tech">
+                            <span>Next.js</span>
                             <span>TypeScript</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
+                            <span>Leaflet</span>
+                            <span>資料處理</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="realty-valuation.html" class="project-action project-action--primary">閱讀案例</a>
+                            <a href="https://realty-price-valuation.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-action project-demo" data-project-id="realty-valuation">開啟 Demo <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/ian0629082/realty-price-valuation" target="_blank" rel="noopener noreferrer" class="project-action">原始碼 <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </article>
 
-                <!-- MoodFood AI -->
                 <article class="project-card glass-card">
                     <a href="https://moodfood-ai.onrender.com/" target="_blank" rel="noopener" class="project-preview" data-project-id="moodfood-ai" aria-label="查看 MoodFood AI 智慧餐廳推薦與飲食紀錄系統">
                         <img src="photo/MoodFood AI 智慧餐廳推薦與飲食紀錄系統.webp" alt="MoodFood AI 智慧餐廳推薦與飲食紀錄系統縮圖" class="project-thumb-img" loading="lazy">
@@ -398,20 +417,24 @@
                     <div class="project-info">
                         <div class="project-meta">
                             <span class="project-tag">專案作品</span>
+                            <span class="project-context">手機優先 · 團隊專案</span>
                         </div>
-                        <h3 class="project-title">MoodFood AI 智慧餐廳推薦與飲食紀錄系統 (適合手機端操作)</h3>
+                        <h3 class="project-title">MoodFood AI</h3>
                         <p class="project-desc">
-                            結合情緒與飲食偏好，提供智慧餐廳推薦及個人飲食紀錄功能。
+                            依心情、價位與距離推薦餐廳，並整合收藏、用餐回饋與照片飲食紀錄的團隊作品。
                         </p>
                         <div class="project-tech">
-                            <span>Python</span>
                             <span>Django</span>
                             <span>Supabase</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>API 串接</span>
+                            <span>Google Places</span>
+                            <span>OpenAI</span>
                         </div>
+                        <div class="project-actions">
+                            <a href="moodfood-ai.html" class="project-action project-action--primary">閱讀案例</a>
+                            <a href="https://moodfood-ai.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-action project-demo" data-project-id="moodfood-ai">開啟 Demo <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/ian0629082/moodfood-ai" target="_blank" rel="noopener noreferrer" class="project-action">原始碼 <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <p class="project-runtime-note">Render 服務閒置時，首次載入可能需要稍候。</p>
                     </div>
                 </article>
             </div>
@@ -428,31 +451,54 @@
             </div>
 
             <div class="skills-grid">
-                <!-- Core Technology -->
                 <div class="skills-category glass-card">
                     <div class="category-header">
-                        <i class="fa-solid fa-code category-icon"></i>
-                        <h3>作品使用技術</h3>
+                        <i class="fa-solid fa-window-maximize category-icon" aria-hidden="true"></i>
+                        <h3>前端與介面</h3>
                     </div>
                     <div class="skill-chips">
-                        <span class="skill-chip"><i class="fa-brands fa-python"></i>Python</span>
                         <span class="skill-chip"><i class="fa-brands fa-html5"></i>HTML</span>
                         <span class="skill-chip"><i class="fa-brands fa-css3-alt"></i>CSS</span>
                         <span class="skill-chip"><i class="fa-brands fa-js"></i>JavaScript</span>
                         <span class="skill-chip"><i class="fa-solid fa-code"></i>TypeScript</span>
-                        <span class="skill-chip"><i class="fa-brands fa-php"></i>PHP</span>
-                        <span class="skill-chip"><i class="fa-solid fa-terminal"></i>Shell</span>
-                        <span class="skill-chip"><i class="fa-solid fa-server"></i>Django</span>
                         <span class="skill-chip"><i class="fa-brands fa-react"></i>Next.js</span>
+                    </div>
+                </div>
+                <div class="skills-category glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-server category-icon" aria-hidden="true"></i>
+                        <h3>後端與 API</h3>
+                    </div>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fa-brands fa-python"></i>Python</span>
+                        <span class="skill-chip"><i class="fa-brands fa-php"></i>PHP</span>
+                        <span class="skill-chip"><i class="fa-solid fa-server"></i>Django</span>
                         <span class="skill-chip"><i class="fa-solid fa-server"></i>FastAPI</span>
+                        <span class="skill-chip"><i class="fa-solid fa-plug"></i>API 串接</span>
+                    </div>
+                </div>
+                <div class="skills-category glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-brain category-icon" aria-hidden="true"></i>
+                        <h3>AI 與資料</h3>
+                    </div>
+                    <div class="skill-chips">
                         <span class="skill-chip"><i class="fa-solid fa-database"></i>PostgreSQL</span>
                         <span class="skill-chip"><i class="fa-solid fa-magnifying-glass"></i>pgvector</span>
                         <span class="skill-chip"><i class="fa-solid fa-brain"></i>RAG</span>
                         <span class="skill-chip"><i class="fa-solid fa-robot"></i>OpenAI</span>
+                    </div>
+                </div>
+                <div class="skills-category glass-card">
+                    <div class="category-header">
+                        <i class="fa-solid fa-gears category-icon" aria-hidden="true"></i>
+                        <h3>部署與工具</h3>
+                    </div>
+                    <div class="skill-chips">
+                        <span class="skill-chip"><i class="fa-solid fa-terminal"></i>Shell</span>
                         <span class="skill-chip"><i class="fa-brands fa-docker"></i>Docker</span>
                         <span class="skill-chip"><i class="fa-brands fa-github"></i>GitHub Actions</span>
                         <span class="skill-chip"><i class="fa-solid fa-database"></i>Supabase</span>
-                        <span class="skill-chip"><i class="fa-solid fa-plug"></i>API 串接</span>
                     </div>
                 </div>
             </div>
@@ -473,7 +519,7 @@
                 <div class="contact-info-card glass-card">
                     <h3>讓我們聊聊吧！</h3>
                     <p class="contact-lead">
-                        如果您有任何專案合作的機會、接案需求，或是單純想交流前端開發技術，都非常歡迎隨時與我聯絡！
+                        如果您正在尋找軟體工程師、全端工程師或 AI 應用工程師，歡迎透過電子郵件與我聯繫，聊聊職缺與產品需求。
                     </p>
                     
                     <div class="contact-details">
@@ -492,10 +538,10 @@
                             </div>
                         </div>
                         <div class="detail-item">
-                            <div class="detail-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="detail-icon"><i class="fa-solid fa-briefcase"></i></div>
                             <div class="detail-content">
-                                <h4>工作時間</h4>
-                                <p>週一至週五，09:00 - 18:00</p>
+                                <h4>求職方向</h4>
+                                <p>軟體工程師／全端工程師／AI 應用工程師</p>
                             </div>
                         </div>
                     </div>
@@ -533,16 +579,17 @@
         <div class="footer-container">
             <div class="footer-logo">IAN.DEV</div>
             <p class="footer-info">
-                a0970187258@gmail.com ・ 接受遠端 / 自由接案
+                尋找軟體工程、全端開發與 AI 應用相關職缺
             </p>
             <p class="footer-copy">
-                &copy; 2026 Ian Wang. 版權所有。由 Antigravity 團隊精心打造。
+                &copy; 2026 Ian Wang. 版權所有。
             </p>
+            <p class="footer-privacy">本站會在瀏覽器儲存隨機訪客識別碼，並透過 Supabase 統計每日訪問與作品連結點擊；聯絡表單內容只會在您的郵件程式建立草稿。</p>
         </div>
     </footer>
 
     <!-- Supabase analytics -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <script src="supabase-config.js"></script>
     <script src="analytics.js"></script>
     <!-- Custom JS -->

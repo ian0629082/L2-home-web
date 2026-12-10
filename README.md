@@ -1,6 +1,6 @@
 # Ian Wang 個人作品網站
 
-使用 HTML、CSS 與 JavaScript 製作的個人作品集，展示全端開發、AI 應用及資料分析作品。網站包含深淺色主題、響應式導覽、作品分類與課堂作品分頁。
+使用 HTML、CSS 與 JavaScript 製作的軟體工程師作品集，展示 3 件專案作品與 10 件課堂實作。網站包含系統偏好主題、響應式導覽、作品分類，以及三件主打作品的案例頁。
 
 線上網站：[ian0629082.github.io/L2-home-web](https://ian0629082.github.io/L2-home-web/)
 
@@ -19,26 +19,33 @@ python -m http.server 3000
 | 路徑 | 用途 |
 | --- | --- |
 | `index.html`、`style.css`、`script.js` | 首頁結構、樣式與互動 |
-| `photo/*.webp`、`IMG_1587.webp` | 網頁使用的作品縮圖與頭像 |
+| `carbon-insight.html`、`realty-valuation.html`、`moodfood-ai.html`、`case-study.css` | 三件專案的案例頁與共用樣式 |
+| `photo/`、`IMG_1587.webp` | 網頁使用的作品畫面、縮圖與頭像 |
+| `favicon.svg`、`social-preview.png` | 網站圖示與社群分享預覽圖 |
 | `analytics.js`、`supabase-config.js` | 訪客與作品點擊統計 |
 | `admin.html`、`admin.css`、`admin.js` | 需登入的統計後台 |
-| `daily_log.md`、`work_log_process.md` | 開發紀錄與流程 |
 
 ## 聯絡與社群連結
 
 聯絡表單會依填寫內容開啟訪客的電子郵件程式，建立寄給 `a0970187258@gmail.com` 的草稿。**訪客仍須在郵件程式中確認並寄出**；若裝置沒有設定郵件程式，可直接使用頁面上的電子郵件連結。
 
-GitHub 圖示連至 [ian0629082](https://github.com/ian0629082)。目前沒有提供 LinkedIn 個人頁網址，因此頁面沒有放置 LinkedIn 連結；取得正確網址後再加入。
+GitHub 圖示連至 [ian0629082](https://github.com/ian0629082)。首頁以軟體工程師、全端工程師與 AI 應用工程師職缺為主要聯絡方向。
 
 ## 作品與圖片
 
-作品卡片位於 `index.html` 的 `#tab-project` 與 `#tab-classroom`。每張卡片包含外部作品網址、縮圖、標題、說明、使用技術及供統計使用的 `data-project-id`。修改作品時，請一併檢查這些資訊。
+作品卡片位於 `index.html` 的 `#tab-project` 與 `#tab-classroom`。三件專案作品提供案例、Demo 與公開原始碼連結；課堂作品先顯示六件，可展開其餘四件。案例頁的功能與數據依各專案公開 README 撰寫，Carbon Insight 的評估數字與限制可從其公開儲存庫核對。
 
-網頁引用已縮小的 WebP 圖片。原始 JPG、PNG 仍保留在專案中，供日後重新裁切或輸出；新增作品縮圖時，建議先產生適合網頁尺寸的 WebP 再引用。
+作品封面使用適合網頁尺寸的 WebP 插畫；Carbon Insight 案例頁另附其公開儲存庫的實際介面截圖。插畫與系統畫面在案例頁分別標示。新增圖片時，請確認畫面可公開且檔案大小適合網頁載入。
+
+## 主題與訪客統計
+
+未設定主題時，網站會參考裝置的深淺色偏好；訪客手動切換後，偏好保存在瀏覽器 `localStorage`。
+
+網站另在 `localStorage` 保存隨機訪客識別碼，並透過 Supabase 記錄每日訪問與作品 Demo 連結點擊。聯絡表單只會在訪客自己的郵件程式建立草稿，不會把表單內容傳送到本站資料庫。頁尾有簡短說明。
 
 ## 統計後台
 
-`analytics.js` 在首頁載入時呼叫 Supabase 的 `record_daily_visit`，訪客點擊作品縮圖時呼叫 `record_project_click`。`admin.html` 透過 Supabase Auth 登入，並讀取 `get_analytics_overview` 與 `get_project_click_stats`。這些資料庫函式與存取規則不在此儲存庫中，部署前須確認 Supabase 端已設定權限。
+`analytics.js` 在首頁載入時呼叫 Supabase 的 `record_daily_visit`，訪客點擊作品縮圖或 Demo 連結時呼叫 `record_project_click`。`admin.html` 透過 Supabase Auth 登入，並讀取 `get_analytics_overview` 與 `get_project_click_stats`。這些資料庫函式與存取規則不在此儲存庫中，部署前須確認 Supabase 端已設定權限。
 
 `supabase-config.js` 中的 publishable key 是前端公開金鑰，不能用它取代 Supabase 的資料庫權限控管。若不需要訪客統計，應一併移除首頁的統計程式引用。
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">IAN.DEV</title>
+  <rect width="64" height="64" rx="16" fill="#0a0c14"/>
+  <path d="M15 19h25v6H15zm9 6h7v20h-7z" fill="#f3f4f6"/>
+  <circle cx="47" cy="43" r="6" fill="#20c3dd"/>
+</svg>
