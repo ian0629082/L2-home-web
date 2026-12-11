@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CRM Sales Copilot 房仲客戶跟進助手案例｜Ian Wang</title>
+    <meta name="description" content="AI CRM Sales Copilot 案例：整理房仲客戶原話、以規則計算 Lead Score、安排跟進，並用自然語言查詢客戶與開啟 591 房源搜尋。">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="AI CRM Sales Copilot 房仲客戶跟進助手案例｜Ian Wang">
+    <meta property="og:description" content="從客戶需求整理、Lead Score 到每日跟進與房源搜尋。">
+    <meta property="og:url" content="https://ian0629082.github.io/L2-home-web/ai-crm-sales-copilot.html">
+    <meta property="og:image" content="https://ian0629082.github.io/L2-home-web/photo/AI%20CRM%20Sales%20Copilot.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+        (() => {
+            let savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* 儲存空間可能不可用 */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('light-theme', savedTheme === 'light' || (savedTheme !== 'dark' && !prefersDark));
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html#hero" class="nav-logo"><span class="logo-dot"></span>IAN.DEV</a>
+            <nav class="nav-links" id="nav-menu" aria-label="主要導覽">
+                <a href="index.html#portfolio" class="nav-link">作品總覽</a>
+                <a href="index.html#skills" class="nav-link">專業技能</a>
+                <a href="index.html#contact" class="nav-link">聯絡我</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-btn" id="theme-toggle" aria-label="切換深淺色模式"><i class="fa-solid fa-moon"></i></button>
+                <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="開啟選單" aria-controls="nav-menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="case-hero">
+            <div class="case-shell">
+                <a class="case-back" href="index.html#portfolio">← 返回作品總覽</a>
+                <p class="case-label">AI CRM SALES COPILOT · 全端開發 / AI 應用</p>
+                <h1>從客戶原話出發，<br><span class="gradient-text">知道下一步該找誰。</span></h1>
+                <p class="case-lead">房仲的客戶需求、聯絡紀錄與提醒常散落在不同地方。這個工作台把原話整理成購屋條件，以規則分數和待辦名單協助安排跟進；需要找名單時，也能直接用自然語言查詢。</p>
+                <div class="case-actions">
+                    <a class="btn btn-primary" href="https://ai-crm-sales-copilot.vercel.app/" target="_blank" rel="noopener noreferrer">開啟 Demo <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-secondary" href="https://github.com/ian0629082/AI_CRM_Sales_Copilot" target="_blank" rel="noopener noreferrer">查看原始碼 <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="case-note">登入頁可直接進入 Demo。後端使用 Render 免費方案，閒置後首次請求可能要等待約一分鐘；展示帳號中的客戶是虛構資料，內容可能被其他訪客修改。</p>
+                <figure class="case-hero-frame">
+                    <img src="photo/AI CRM Sales Copilot.webp" alt="房仲客戶管理、跟進提醒與房源搜尋的手繪插畫封面" width="1280" height="800">
+                    <figcaption>作品封面插畫；實際操作與介面請以 Demo 為準。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section" id="workflow">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">01 / 核心流程</p><h2>把客戶需求變成可執行的跟進工作</h2></div>
+                <ol class="case-steps">
+                    <li><span class="case-step-number">01</span><div><h3>從原話整理購屋條件</h3><p>OpenAI 將客戶的自然語言需求解析成區域、預算、房數、屋齡等欄位，並用結構化輸出與後端驗證限制格式。業務可以檢查及手動修正結果。</p></div></li>
+                    <li><span class="case-step-number">02</span><div><h3>以規則分數排出優先順序</h3><p>Lead Score 由程式規則計算，計分理由可查看；新進未聯絡、到期跟進與帶看待確認分別形成待辦。提醒時間由業務決定，系統提供預設值。</p></div></li>
+                    <li><span class="case-step-number">03</span><div><h3>留下互動與房源推薦紀錄</h3><p>客戶頁可依條件開啟 591 售屋搜尋，並提示仍須人工確認的需求。業務可把選中的房源連結、推薦理由與下次提醒日記入互動紀錄。</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">02 / AI COPILOT</p><h2>先用 CRM 規則找人，再請 AI 整理下一步</h2></div>
+                <ol class="case-steps">
+                    <li><span class="case-step-number">01</span><div><h3>今日優先聯絡</h3><p>系統先從登入者自己的待辦與 Lead Score 挑出最多三位客戶；明天帶看待確認優先，其餘按分數和逾期天數排序。OpenAI 整理下一步行動，名單、分數與排序仍由 CRM 規則決定。</p></div></li>
+                    <li><span class="case-step-number">02</span><div><h3>自然語言找名單</h3><p>輸入地區、預算上限、待跟進狀態或最低分數等條件，Agent 透過 <code>search_leads</code> 工具查詢登入者自己的客戶。回傳的客戶連結與提醒原因來自 CRM；查詢不會修改資料或寄信。</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="case-section" id="architecture">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">03 / 系統架構</p><h2>讓客戶管理在沒有 AI 時也能運作</h2></div>
+                <div class="case-architecture" aria-label="系統架構：Next.js 前端呼叫 FastAPI，FastAPI 存取 PostgreSQL，AI 功能另由後端呼叫 OpenAI">
+                    <div><strong>Next.js</strong><span>客戶、待辦與 Copilot 介面</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>FastAPI</strong><span>認證、規則計分與 AI 流程</span></div>
+                    <span class="case-arrow" aria-hidden="true">→</span>
+                    <div><strong>PostgreSQL</strong><span>客戶、互動與提醒資料</span></div>
+                </div>
+                <p class="case-architecture-note">AI 功能由 FastAPI 呼叫 OpenAI；CRM 的客戶管理、Lead Score 和待辦規則不依賴模型。每位使用者的客戶資料在查詢層依擁有者隔離。架構與功能範圍可在 <a href="https://github.com/ian0629082/AI_CRM_Sales_Copilot/blob/main/README.md" target="_blank" rel="noopener noreferrer">專案 README</a> 核對。</p>
+            </div>
+        </section>
+
+        <section class="case-section case-section--surface" id="evaluation">
+            <div class="case-shell">
+                <div class="case-heading"><p class="case-label">04 / 評估與界線</p><h2>讓模型結果與展示範圍都可檢查</h2></div>
+                <div class="case-evaluation">
+                    <div><strong>73.3%</strong><h3>需求解析完全正確率</h3><p>由未讀過提示詞的人出題，15 筆期末驗證中，11 個欄位全部正確的比例；逐欄位正確率為 97.0%。樣本少，結果不能視為所有客戶語句的保證。</p><a href="https://github.com/ian0629082/AI_CRM_Sales_Copilot/blob/main/docs/evaluation/gpt-5.4-mini__lead_analysis_v4__final.md" target="_blank" rel="noopener noreferrer">查看評估報告 ↗</a></div>
+                    <div><strong>12 / 13</strong><h3>跟進建議通過全部判準</h3><p>13 筆 holdout 中，12 筆通過六條判準。這是小規模、按判準檢查的結果；自然語言名單查詢目前沒有獨立評估集。</p><a href="https://github.com/ian0629082/AI_CRM_Sales_Copilot/blob/main/docs/evaluation/README.md" target="_blank" rel="noopener noreferrer">查看評估方法與限制 ↗</a></div>
+                </div>
+                <p class="case-architecture-note">591 功能只建立前往平台的搜尋連結，不擷取或儲存房源；樓層、車位數等無法完整帶入的條件仍需人工核對。自然語言查詢的提問文字會送至 OpenAI，使用時應只輸入查詢條件。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container"><div class="footer-logo">IAN.DEV</div><p class="footer-info"><a href="index.html#portfolio">返回作品總覽</a></p><p class="footer-copy">&copy; 2026 Ian Wang. 版權所有。</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

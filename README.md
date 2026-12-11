@@ -1,6 +1,6 @@
 # Ian Wang 個人作品網站
 
-使用 HTML、CSS 與 JavaScript 製作的軟體工程師作品集，展示 3 件專案作品與 10 件課堂實作。網站包含系統偏好主題、響應式導覽、作品分類，以及三件主打作品的案例頁。
+使用 HTML、CSS 與 JavaScript 製作的軟體工程師作品集，展示 4 件專案作品與 10 件課堂實作。網站包含系統偏好主題、響應式導覽、作品分類，以及四件作品的案例頁。
 
 線上網站：[ian0629082.github.io/L2-home-web](https://ian0629082.github.io/L2-home-web/)
 
@@ -19,7 +19,7 @@ python -m http.server 3000
 | 路徑 | 用途 |
 | --- | --- |
 | `index.html`、`style.css`、`script.js` | 首頁結構、樣式與互動 |
-| `carbon-insight.html`、`realty-valuation.html`、`moodfood-ai.html`、`case-study.css` | 三件專案的案例頁與共用樣式 |
+| `ai-crm-sales-copilot.html`、`carbon-insight.html`、`realty-valuation.html`、`moodfood-ai.html`、`case-study.css` | 四件專案的案例頁與共用樣式 |
 | `photo/`、`IMG_1587.webp` | 網頁使用的作品畫面、縮圖與頭像 |
 | `favicon.svg`、`social-preview.png` | 網站圖示與社群分享預覽圖 |
 | `analytics.js`、`supabase-config.js` | 訪客與作品點擊統計 |
@@ -33,7 +33,7 @@ GitHub 圖示連至 [ian0629082](https://github.com/ian0629082)。首頁以軟�
 
 ## 作品與圖片
 
-作品卡片位於 `index.html` 的 `#tab-project` 與 `#tab-classroom`。三件專案作品提供案例、Demo 與公開原始碼連結；課堂作品先顯示六件，可展開其餘四件。案例頁的功能與數據依各專案公開 README 撰寫，Carbon Insight 的評估數字與限制可從其公開儲存庫核對。
+作品卡片位於 `index.html` 的 `#tab-project` 與 `#tab-classroom`。四件專案作品都提供案例、Demo 與公開原始碼連結；課堂作品先顯示六件，可展開其餘四件。案例頁的功能與數據依各專案公開 README 撰寫；AI CRM 與 Carbon Insight 的評估數字和限制可從各自的評估文件核對。
 
 作品封面使用適合網頁尺寸的 WebP 插畫；Carbon Insight 案例頁另附其公開儲存庫的實際介面截圖。插畫與系統畫面在案例頁分別標示。新增圖片時，請確認畫面可公開且檔案大小適合網頁載入。
 
